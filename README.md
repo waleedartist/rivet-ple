@@ -1,6 +1,6 @@
 # Rivet | Engineering checks for model-guided work
 
-Rivet routes project instructions to a general tool loop or one of five Python workflows. An evaluator supplies the model through the PLE protocol. The submission target is `google-cloud/gemini-3.8-flash`. We have no Gemini score.
+Rivet routes project instructions to a general tool loop or one of five Python workflows. An evaluator supplies the model through the PLE protocol. The submission target is `google-cloud/gemini-4-hydrogen`. We have no Gemini score.
 
 ## Development evidence
 
