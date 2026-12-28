@@ -1,0 +1,1 @@
+Preliminary estimate delivered. Independent verification of scope and assemblies required.

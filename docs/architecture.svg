@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"
+     role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif" fill="#152D40">
+  <title id="title">Rivet engineering agent architecture</title>
+  <desc id="description">One PLE task enters a WebSocket session. A planner identifies outputs and sources. A worker computes and writes deliverables. Automated checks inspect the registered files, and a fresh reviewer verifies the work. Findings go back to the worker for up to two repairs by default. With less than 15 minutes or fewer than 12 model calls allocated, the worker handles the task alone. The harness accesses the offline workspace through the evaluator and a single model through the model gateway.</desc>
+  <defs>
+    <style>
+      .strong { font-weight: bold }
+      .label { font-size: 21px; font-weight: bold; letter-spacing: 1.9px }
+      .stage { font-size: 31px; font-weight: bold }
+      .body { font-size: 23px; fill: #385263 }
+      .line { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round }
+      .symbol { fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round }
+    </style>
+    <marker id="main" viewBox="0 0 14 14" markerWidth="14" markerHeight="14"
+            markerUnits="userSpaceOnUse" refX="13" refY="7" orient="auto">
+      <path d="M0 0 14 7 0 14Z" fill="#152D40"/>
+    </marker>
+    <marker id="fast" viewBox="0 0 14 14" markerWidth="14" markerHeight="14"
+            markerUnits="userSpaceOnUse" refX="13" refY="7" orient="auto">
+      <path d="M0 0 14 7 0 14Z" fill="#20689B"/>
+    </marker>
+    <marker id="repair" viewBox="0 0 14 14" markerWidth="14" markerHeight="14"
+            markerUnits="userSpaceOnUse" refX="13" refY="7" orient="auto">
+      <path d="M0 0 14 7 0 14Z" fill="#AE4C1B"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="#FFF"/>
+  <!-- Rivet head in section, with concentric bore and center marks. -->
+  <g transform="translate(86 70)">
+    <path d="M-33 0 -17-29H17L33 0 17 29H-17Z" fill="#007963"/>
+    <circle r="15" fill="white"/>
+    <circle r="9" fill="#152D40"/>
+    <path d="M-40 0h18m44 0h18M0-37v15M0 22v15" stroke="#152D40" stroke-width="3"/>
+  </g>
+  <text x="141" y="88" class="strong" font-size="53">Rivet</text>
+  <path d="M302 43v52" stroke="#B8CAD4" stroke-width="2"/>
+  <text x="335" y="84" font-size="42">Engineering agent architecture</text>
+  <text x="1546" y="78" text-anchor="end" class="label" fill="#587182">PLE  /  SYSTEM DESIGN</text>
+
+  <!-- One session, one clock, three conversations sharing a model. -->
+  <rect x="54" y="137" width="1492" height="486" rx="14" fill="#F1F6F8" stroke="#A7BBC7" stroke-width="2"/>
+  <path d="M54 151q0-14 14-14h1464q14 0 14 14v61H54Z" fill="#152D40"/>
+  <g fill="#FFF">
+    <text x="85" y="184" font-size="29" class="strong">Harness container</text>
+    <text x="368" y="183" font-size="24" fill="#D7E6ED">One task per session</text>
+    <text x="1514" y="183" font-size="24" text-anchor="end">Shared deadline   ·   180 model calls by default</text>
+  </g>
+
+  <!-- The dashed route bypasses both planning and independent review. -->
+  <path d="M510 319V263H1384V316" class="line" stroke="#20689B" stroke-dasharray="8 8" marker-end="url(#fast)"/>
+  <rect x="630" y="240" width="634" height="44" fill="#F1F6F8"/>
+  <text x="947" y="271" text-anchor="middle" fill="#20689B" font-size="23">
+    <tspan class="strong">Worker only</tspan><tspan> if allocated &lt; 15 minutes or &lt; 12 model calls</tspan>
+  </text>
+  <g stroke="#B5C8D3" stroke-width="2" fill="#FFF">
+    <rect x="85" y="320" width="250" height="192" rx="9"/>
+    <rect x="385" y="320" width="250" height="192" rx="9"/>
+    <rect x="685" y="320" width="250" height="192" rx="9"/>
+    <rect x="985" y="320" width="250" height="192" rx="9"/>
+  </g>
+  <rect x="1285" y="320" width="230" height="192" rx="9" fill="#006E5E"/>
+  <g stroke="#152D40" class="line" marker-end="url(#main)">
+    <path d="M336 416h44"/>
+    <path d="M636 416h44"/>
+    <path d="M936 416h44"/>
+    <path d="M1236 416h44"/>
+  </g>
+
+  <!-- Main sequence, with file checks distinguished from model roles. -->
+  <g transform="translate(107 344)">
+    <path d="M0 3l4 4 8-8m7 5h21M0 18l4 4 8-8m7 5h21M0 33l4 4 8-8m7 5h21"
+          class="symbol" stroke="#20689B"/>
+    <text x="0" y="81" class="stage">Planner</text>
+    <text x="0" y="119" class="body">Map sources and<tspan x="0" dy="29">required outputs.</tspan></text>
+  </g>
+  <g transform="translate(407 344)">
+    <path d="M12 6 0 19l12 13M32 6l12 13-12 13M26 0l-9 38" class="symbol" stroke="#20689B"/>
+    <text x="0" y="81" class="stage">Worker</text>
+    <text x="0" y="119" class="body">Calculate, verify<tspan x="0" dy="29">units, write files.</tspan></text>
+  </g>
+  <g transform="translate(707 344)">
+    <path d="M2 0h22l11 11v27H2ZM24 0v11h11M10 23l6 6 11-12" class="symbol" stroke="#007963"/>
+    <text x="0" y="81" class="stage">File checks</text>
+    <text x="0" y="119" class="body">Test listed files for<tspan x="0" dy="29">format errors.</tspan></text>
+  </g>
+  <g transform="translate(1007 344)">
+    <g class="symbol" stroke="#20689B">
+      <circle cx="16" cy="15" r="15"/>
+      <path d="M27 26l13 13M8 15l6 6 10-12"/>
+    </g>
+    <text x="0" y="81" class="stage">Reviewer</text>
+    <text x="0" y="119" class="body">Recheck results in<tspan x="0" dy="29">a fresh context.</tspan></text>
+  </g>
+  <g transform="translate(1307 344)" fill="#FFF">
+    <path d="M0 0h41v29H15L4 39V29H0ZM9 10h23M9 19h15" class="symbol" stroke="#FFF"/>
+    <text x="0" y="81" class="stage">Response</text>
+    <text x="0" y="119" font-size="23">Send the latest<tspan x="0" dy="29">worker summary.</tspan></text>
+  </g>
+  <path d="M1110 514v54H510v-52" class="line" stroke="#AE4C1B" marker-end="url(#repair)"/>
+  <rect x="590" y="543" width="440" height="50" fill="#F1F6F8"/>
+  <text x="810" y="576" text-anchor="middle" fill="#994316" font-size="23">
+    <tspan class="strong">Fix issues</tspan><tspan> · Up to 2 rounds by default</tspan>
+  </text>
+
+  <!-- The evaluator is the sole bridge into the offline task container. -->
+  <g class="line" stroke="#557586">
+    <path d="M182 633v78m-8-70 8-8 8 8m-16 62 8 8 8-8M956 633v78m-8-70 8-8 8 8m-16 62 8 8 8-8"/>
+  </g>
+  <g fill="#385263" font-size="23">
+    <text x="207" y="680">WebSocket via PLE evaluator</text>
+    <text x="981" y="680">Model requests and replies</text>
+  </g>
+  <g fill="#FFF" stroke="#A7BBC7" stroke-width="2">
+    <rect x="54" y="721" width="721" height="131" rx="12"/>
+    <rect x="825" y="721" width="721" height="131" rx="12"/>
+  </g>
+  <g class="symbol" stroke="#152D40">
+    <path d="M93 766h22l9 10h30v34H93ZM94 784h60"/>
+    <path stroke="#20689B" d="M863 763h61v21h-61ZM863 793h61v21h-61ZM875 773h3m-3 30h3M896 773h17m-17 30h17"/>
+  </g>
+  <g font-size="30" class="strong">
+    <text x="185" y="780">Offline task container</text>
+    <text x="955" y="780">Model gateway</text>
+  </g>
+  <g class="body">
+    <text x="185" y="818">Project files, shell commands and local MCP tools</text>
+    <text x="955" y="818">Gemini 3.8 Flash serves all three roles.</text>
+  </g>
+</svg>

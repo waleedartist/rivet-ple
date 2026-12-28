@@ -1,0 +1,8 @@
+Rivet
+Based on Google Research's Physical-Engineering’s Last Exam plan-verify starter,
+https://github.com/google-research/ple/tree/40357c967e22240509792623c54ffd4a61e044d3/sample_submissions/plan-verify
+Copyright 2026 Google LLC. Licensed under Apache 2.0.
+
+taskbridge.py is the upstream WebSocket and MCP implementation, modified to
+redact errors and allow binding to loopback in local tests. The install recipe in submission.yaml is
+adapted from the starter with a different name, model and settings.

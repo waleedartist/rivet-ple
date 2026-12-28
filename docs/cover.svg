@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"
+     role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Rivet — An autonomous engineering agent for Physical-Engineering’s Last Exam</title>
+  <desc id="description">An exploded isometric drawing of a solid round-head rivet aligned with the holes of two overlapping plates.</desc>
+  <defs>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M0 80V0H80" fill="none" stroke="#8BAEC2" stroke-width="1.5"/>
+      <path d="M37 40h6m-3-3v6" stroke="#8BAEC2" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="shaft">
+      <stop stop-color="#007963"/>
+      <stop offset=".18" stop-color="#23BAA2"/>
+      <stop offset=".36" stop-color="#65DECA"/>
+      <stop offset=".62" stop-color="#16B9A0"/>
+      <stop offset="1" stop-color="#006B60"/>
+    </linearGradient>
+    <radialGradient id="head" cx=".32" cy=".24" r=".75">
+      <stop stop-color="#ACFBE7"/>
+      <stop offset=".52" stop-color="#2AC4AD"/>
+      <stop offset="1" stop-color="#007963"/>
+    </radialGradient>
+    <linearGradient id="bore">
+      <stop stop-color="#152D40"/>
+      <stop offset=".6" stop-color="#365973"/>
+      <stop offset="1" stop-color="#597C94"/>
+    </linearGradient>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 1-1M0 9 9 0M8 10 10 8" stroke="#385263" stroke-width="1"/>
+    </pattern>
+    <g id="hole">
+      <ellipse rx="67" ry="33.5" fill="url(#bore)" stroke="#152D40" stroke-width="2.5"/>
+      <path d="M-55 19a67 33.5 0 0 1 110 0 67 33.5 0 0 1-110 0Z" fill="#152D40"/>
+      <path d="M-55 19a67 33.5 0 0 1 110 0" fill="none" stroke="#88A2B3" stroke-width="1.4"/>
+    </g>
+    <g id="registration" fill="none" stroke="#8EAEBD" stroke-width="1.8">
+      <circle r="6"/>
+      <path d="M-17 0h34M0-17v34"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="#152D40"/>
+  <rect width="1600" height="900" fill="url(#grid)" opacity=".18"/>
+  <g opacity=".72">
+    <use href="#registration" x="40" y="40"/>
+    <use href="#registration" x="1560" y="40"/>
+    <use href="#registration" x="40" y="860"/>
+    <use href="#registration" x="1560" y="860"/>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(172 233) scale(1.6)">
+    <path d="M-33 0 -17-29H17L33 0 17 29H-17Z" fill="#2AC4AD"/>
+    <circle r="15" fill="#FFF"/>
+    <circle r="9" fill="#152D40"/>
+    <path d="M-40 0h18m44 0h18M0-37v15M0 22v15" stroke="#FFF" stroke-width="2.5"/>
+  </g>
+  <text x="104" y="515" font-size="248" font-weight="bold" letter-spacing="-9" fill="#FFF">Rivet</text>
+  <text x="117" y="602" font-size="40" fill="#F1F6F8">An autonomous engineering agent</text>
+  <path d="M119 664h90" stroke="#2AC4AD" stroke-width="5"/>
+  <text x="117" y="730" fill="#B5C8D3" font-size="32">Physical-Engineering’s Last Exam</text>
+
+  <!-- Projected construction lines for the lap joint. -->
+  <g fill="none" stroke="#7EA0B3" stroke-width="1.6" opacity=".82">
+    <path d="M817 495 1425 145M820 366l628 362M1473 378 800 766M845 697l586-338M791 642l349 201M994 871l491-283"/>
+    <path d="M930 401V625M1382 408v333M1156 552V860M866 593v175M1446 299v198M1092 466v397"
+          stroke-dasharray="11 7"/>
+  </g>
+  <g fill="none" stroke="#75DEC8" stroke-width="1.8">
+    <path d="M1041 147H886M1095 335H886M909 147V335M901 155l16-16M901 343l16-16"/>
+    <path d="M1382 648h114M1382 686h114M1478 648v38M1470 656l16-16M1470 694l16-16"/>
+
+  </g>
+
+  <g fill="#BFF2E6" font-size="29" font-style="italic">
+    <text x="879" y="251">L</text>
+    <text x="1493" y="676">t</text>
+  </g>
+  <!-- Lower plate -->
+  <g stroke="#152D40" stroke-width="3" stroke-linejoin="round">
+    <path d="M866 685 1092 815 1092 853 866 723Z" fill="#B5C8D3"/>
+    <path d="M1092 815 1382 648 1382 686 1092 853Z" fill="#6589A1"/>
+    <path d="M1092 815 1382 648 1382 686 1092 853Z" fill="url(#hatch)" opacity=".6"/>
+    <path d="M866 685 1156 518 1382 648 1092 815Z" fill="#D7E6ED"/>
+  </g>
+  <use href="#hole" x="1156" y="648"/>
+  <path d="M943 771 1299 566M988 551l357 206" fill="none" stroke="#20689B"
+        stroke-width="1.7" stroke-dasharray="24 6 4 6"/>
+  <!-- Upper plate -->
+  <g stroke="#152D40" stroke-width="3" stroke-linejoin="round">
+    <path d="M930 430 1156 560 1156 598 930 468Z" fill="#B5C8D3"/>
+    <path d="M1156 560 1446 393 1446 431 1156 598Z" fill="#6589A1"/>
+    <path d="M1156 560 1446 393 1446 431 1156 598Z" fill="url(#hatch)" opacity=".6"/>
+    <path d="M930 430 1220 263 1446 393 1156 560Z" fill="#F1F6F8"/>
+  </g>
+  <use href="#hole" x="1156" y="430"/>
+  <path d="M943 553 1371 306M950 311l412 238" fill="none" stroke="#20689B"
+        stroke-width="1.7" stroke-dasharray="24 6 4 6"/>
+  <path d="M1156 356V711" fill="none" stroke="#139E89" stroke-width="2.5" stroke-dasharray="18 5 4 5"/>
+
+  <!-- Solid rivet, before upsetting the free end. -->
+  <g stroke="#152D40" stroke-linejoin="round" stroke-width="3">
+    <path d="M1095 130V335a61 30.5 0 0 0 122 0V130Z" fill="url(#shaft)"/>
+    <path d="M1095 130h122v80a61 30.5 0 0 1-122 0Z" fill="#006E5E" stroke="none" opacity=".36"/>
+    <path d="M1041 130v17a115 57.5 0 0 0 230 0v-17Z" fill="url(#shaft)"/>
+    <path d="M1041 130c0-51 51-82 115-82s115 31 115 82a115 57.5 0 0 1-230 0Z" fill="url(#head)"/>
+  </g>
+  <g fill="none" stroke="#CCF4EC" stroke-width="1.6" opacity=".86">
+    <path d="M1061 129c5-35 37-60 87-64M1109 200v123m96-123v123"/>
+    <path d="M1041 130h230M1156 19v351M1095 335a61 30.5 0 0 1 122 0" stroke-dasharray="18 5 4 5"/>
+  </g>
+</svg>

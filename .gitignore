@@ -1,0 +1,13 @@
+.env
+.env.*
+*.env
+*.pem
+*.key
+**/__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+/runs/
+/reports/

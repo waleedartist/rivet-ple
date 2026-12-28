@@ -1,0 +1,1 @@
+Saved and checked /filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/submission.zip. Screening estimate only. See design_basis.md for limitations.

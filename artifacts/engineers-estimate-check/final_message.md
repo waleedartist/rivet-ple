@@ -1,0 +1,1 @@
+Verified draft saved at /filesystem/Correspondence/Client/Memo_to_Callaway_2026-10-31.docx. Reconciliation (USD): {'original': Decimal('1276934'), 'revised': Decimal('1303718'), 'change': Decimal('26784'), 'construction': Decimal('4883349.75'), 'fixed': Decimal('500000'), 'unrounded': Decimal('5383349.75'), 'bond': Decimal('5384000')}

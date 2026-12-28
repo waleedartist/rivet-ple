@@ -1,0 +1,152 @@
+{
+  "format": 1,
+  "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+  "created": "2026-12-28T06:17:29Z",
+  "harness": {
+    "name": "rivet-unified",
+    "model_api": "openai-compatible/default_model",
+    "tree": "472419c3ff732c6eb21a7dc3203e9bac98733bd3bae540a946645e018786a887",
+    "files": {
+      ".gitignore": "100644 e2475992260a5c9ae0f3fd29130a82d7552ce7b0",
+      "LICENSE": "100644 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "NOTICE": "100644 c4c92c9641a428abc48f0b78bfb6f00deaecd9fc",
+      "README.md": "100644 c2ee1e3d8edafe6647fc8b60d58fb3cccb5d31d4",
+      "campus.py": "100644 f6d08d4503ec21a726e931d3e9b34ae19fd24f90",
+      "census.py": "100644 5338e6970b6860288353d2950e6e671174de8d75",
+      "clearance.py": "100644 bd9ba769b56a36a14431a84335d343d438745e2a",
+      "controller.py": "100644 edcaa531938bce60e7247a44322a967fee848011",
+      "cooling_agent.py": "100644 b9b23d88727544c4a197d5524971d20e7e5c7e99",
+      "delivery.py": "100644 daca90489c589c9de20fc059e09b6b94e9ccdff3",
+      "docs/architecture.svg": "100644 24858ecbcff7304b48508edd402c34250b552b36",
+      "docs/cover.svg": "100644 eb6fc8104110d5cca3e1e388dd9af95394cca067",
+      "docs/local-test.md": "100644 55bc69e4b0d372de0ee7d7971fc6491a687a1a24",
+      "docs/runbook.md": "100644 1fc5862b6ca0e89dd7fd234815ca1690c84302cd",
+      "docs/writeup.md": "100644 f626ad71cf6566cf121acd126aa90ed2410d4b34",
+      "drainage.py": "100644 004312ab261d869ec17b812d2139991d77396122",
+      "drawing.py": "100644 b28a18cc2dd9d52d75c29784e3b60260a9fd4872",
+      "electrical.py": "100644 e2212602d9ce3b1187d72985a72aaede6f640039",
+      "engineering_checks.py": "100644 55b39cc9ea1fe60da9d5117e5bcc90cad7fd31fa",
+      "engineering_records.py": "100644 d6e1a264490ccbc10eef81990e1e7d610112d9d0",
+      "estimate.py": "100644 f0c4b79319041f9936a24206b4a552d19bc9c12e",
+      "estimate_cv.py": "100644 fac8c35f7cbb7e31c8e657e30887b3315031d5cf",
+      "experiments/README.md": "100644 84a13ef62e9591462027fbf8e38ba8bfe33af5ab",
+      "experiments/local_probe.py": "100644 eb3bf8c19877425a81a0f9b86003dcde1b9f8518",
+      "experiments/report.py": "100644 cd51f422c0676526951ab5b72ba0db90292803f2",
+      "harness.py": "100644 86f0f3db38c3a3f0d0f626e2afce97e6b9b8d35b",
+      "ifc_starter.py": "100644 0fc20b04b8ce8938a2f149ba37be946847f9aa63",
+      "inspect_outputs.py": "100644 f12986c767bf76f7ae8cfd200e992ddf0e2d364b",
+      "inspect_sources.py": "100644 5dfd4fececcded9c985d9f43d70865ffc14185b0",
+      "materials.py": "100644 2356155abf33b1a0a4a80cbd82ab7b4bfa5ca0f7",
+      "model_adapter.py": "100644 1a3551e95cb5a639fc5ba45f6149243d2b7ca4b2",
+      "output_state.py": "100644 e06b70847a7615c9b7ebb32dde312acbb41bb402",
+      "plant.py": "100644 7a83e25beb4c9da000f229d9d699af42befaca6b",
+      "prompts.py": "100644 5dddd16227de830640759005cdde9e78c0bbf8cf",
+      "quantities.py": "100644 ac4fc605a9eddf77ebf0d14ea486a021f5ff508f",
+      "reconcile.py": "100644 ba72eb11d66571019d1991693ad36aacb9821ec0",
+      "record.py": "100644 d6a68e8af0b00534a4b9a6de8e14b440ce533f73",
+      "render_page.py": "100644 b41a64afb43c6c908ac2c751ae51f9ad118fd674",
+      "requirements.txt": "100644 4604b2db1c414b69cb280944f7c28b6b541c0dfd",
+      "run.sh": "100755 0f0746153c12607acef41692ac279653104a32dd",
+      "search.py": "100644 9193f4addbd64e21557852f7ff81375afd4fc1f9",
+      "serve.py": "100644 ad39ada8da76bb7813b86dc83dd1fdfeccbaa823",
+      "siteplan.py": "100644 158ce777248fd3ff98938bddf3172b875ed243ff",
+      "soil.py": "100644 523603e9d70766f559be70f77da20e7944fd8bdd",
+      "stages.py": "100644 2f68a9fb3b0c15771a20a9dab996ef0971348518",
+      "submission.yaml": "100644 cdb5b6ec94e78d3957ef99b1955d37ca66e8fb3d",
+      "survey.py": "100644 fb3a1137dbbe6cbb95f21b116117b3f2d635d896",
+      "takeoff.py": "100644 ba162e1e4a0f57c42c66bf4d3cd0c9fb537729b3",
+      "taskbridge.py": "100644 4d92ef97ad375919374c90cdae814791ef28e6f6",
+      "tests/test_clearance.py": "100644 1c373d70d5d22929b8a8c3d022d0b9ad888bb5f3",
+      "tests/test_drawing_ifc.py": "100644 9b2dffa82c45397825a874884b16d866b5b68705",
+      "tests/test_engine.py": "100644 ff35810c93a0de7233d0523df25e2f749b6b7719",
+      "tests/test_formats.py": "100644 672c1fa103f904ddd76bc10e5efbdab72d776e3f",
+      "tests/test_inspect_outputs.py": "100644 e4c02404b6f92146a7df4dc6f0b94a5c25313423",
+      "tests/test_inspect_sources.py": "100644 ab13b01ca0bb3cfa11f500d5a986d51b2b8ad293",
+      "tests/test_output_state.py": "100644 adcbc526ff96954f43c2550d605042ba20211318",
+      "tests/test_phase2.py": "100644 d0aa7e3fea1558f121ca1cd9489963e30ac3fde3",
+      "tests/test_reconcile.py": "100644 fe4fa3652d43e9aff6057c40eeefe322fe9938aa",
+      "tests/test_records.py": "100644 41dac008970447f46de39220e9c794cb1de54ef5",
+      "tests/test_report.py": "100644 cd3d7401baaa4c44af4b226b26329361c0813a2d",
+      "tests/test_wire.py": "100644 f87c71dd3f7e0569e5f7f5bc415057ea25e8512a",
+      "tools.py": "100644 87b54db7413353336d75ba173d4e66b8a64101b5",
+      "vision.py": "100644 5cfdf18259043ff3a18fe7eccef4b217e50571bb",
+      "vision_stage.py": "100644 68d25ec95b624e3bbb8bc47e575102a39c4eb476",
+      "word.py": "100644 fdba8fe27a7f28bfec3a4d8a645016c49da5dd32",
+      "worker.py": "100644 2495262143c9622ca9ea292cc6124430e0f8cebb"
+    },
+    "commit": "2a3b5ba93b3fc25f2e112f7abf31a2fce615538d",
+    "dirty": false
+  },
+  "tasks": {
+    "data-center-site-model": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "rivet-unified-20261228-095328",
+      "trial": "data-center-site-model__reBytjm",
+      "ended": "ok",
+      "reward": 1.0,
+      "tree": "df883391917683c9602369e4dbbbbf58facaf733c3fb0b00e23b3d54b258f1fc",
+      "files": {
+        "app/files/frontier__DCBim__p6_002/submission/model.ifc": "1b1636b520753bf895d41c6d269d84582eda9828"
+      },
+      "final_message": "17593a9d71027c1cf78d168f655e6e925cbb70ad",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-device-takeoff": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "rivet-unified-20261228-095328",
+      "trial": "data-hall-device-takeoff__JWQRtRP",
+      "ended": "ok",
+      "reward": 0.365217,
+      "tree": "df883391917683c9602369e4dbbbbf58facaf733c3fb0b00e23b3d54b258f1fc",
+      "files": {
+        "filesystem/final_batch4__electrical_task17_ec_0205_d100__blind/output/submission.zip": "83de95fa15cfcd63471085915b1e1a46be91f069"
+      },
+      "final_message": "63e3d64d021daa62eba7f7305b0102190ceffb81",
+      "deleted": [],
+      "skipped": []
+    },
+    "heat-rejection-life-cycle-cost": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "rivet-unified-20261228-095328",
+      "trial": "heat-rejection-life-cycle-cost__V4Huk7K",
+      "ended": "ok",
+      "reward": 0.69179,
+      "tree": "df883391917683c9602369e4dbbbbf58facaf733c3fb0b00e23b3d54b258f1fc",
+      "files": {
+        "filesystem/final_batch4__mechanical_task3_ct_heat_lcc__blind/output/submission.zip": "d653654fb2c4de14652b03dec8de010605dc5e47"
+      },
+      "final_message": "7afcf71b70753925d56cd6168c97fdef9b16b1a3",
+      "deleted": [],
+      "skipped": []
+    },
+    "engineers-estimate-check": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "run": "rivet-unified-20261228-100600",
+      "trial": "engineers-estimate-check__DiUBj3i",
+      "ended": "ok",
+      "reward": 1.0,
+      "tree": "df883391917683c9602369e4dbbbbf58facaf733c3fb0b00e23b3d54b258f1fc",
+      "files": {
+        "filesystem/Correspondence/Client/Memo_to_Callaway_2026-10-31.docx": "cdbf59c00cbb9a5c577a6749b64c84ecc2c751f0"
+      },
+      "final_message": "076b7c178d0e5edb9b6bcb7e7973e4dfbc0f06cf",
+      "deleted": [],
+      "skipped": []
+    },
+    "fill-compaction-acceptance": {
+      "run": "rivet-unified-20261228-101126",
+      "trial": "fill-compaction-acceptance__4jp4U6i",
+      "ended": "ok",
+      "reward": 0.824074,
+      "tree": "472419c3ff732c6eb21a7dc3203e9bac98733bd3bae540a946645e018786a887",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.docx": "7f4b23269b157795a5cf4a3d56f28c33a075c82a"
+      },
+      "final_message": "6c418aae8db7a6b6080e90bd618988ba4b195dee",
+      "deleted": [],
+      "skipped": []
+    }
+  }
+}
