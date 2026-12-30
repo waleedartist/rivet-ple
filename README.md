@@ -16,13 +16,17 @@ The unpacked [artifacts](artifacts/) are outputs of local PLE trials with a four
 
 The other 24 tasks have no exports in this snapshot. The two-model comparison covers campus, cooling and electrical only. Four outputs precede a repair isolated to the soil report writer. The last output uses the repaired writer. The manifest preserves local run metadata. This clean distribution snapshot omits private development history. The generated manifest contains the original run identifiers.
 
+## General worker checks
+
+Projects that match no specialist use the general worker. After a local trial with Gemma 4 12B, it now keeps up to eight drawing views in context, stops reopening the same view after three attempts, runs delivered Python scripts on a disposable copy of the project, and sends crashes, outlines and unfinished responses back for repair. A clean exit does not establish that the engineering is correct. The five exports predate these changes, which do not touch the specialist workflows that produced them.
+
 ## Reproduction
 
 Use the [Google PLE kit](https://github.com/google-research/ple/tree/40357c967e22240509792623c54ffd4a61e044d3). From its root, with this repository checked out alongside it as rivet-ple, review exports offline with `python -m kit artifacts ../rivet-ple`. For software tests in an environment with the pinned dependencies installed, run `python -m unittest discover -s tests` from this repository. The included local tests simulate model traffic.
 
 For local open-weight trials use a separate working copy, set model_api to openai-compatible/default_model, set model_base_url to the local development endpoint and RIVET_MODE to development in the harness environment. Supply connection credentials externally. Use the kit's --model-base-url override for a local address reachable from Docker. Keep judge settings separate. Run eval/run.py with the selected task IDs, one trial and one attempt. The original development runs used prebuilt task images, the a10b6d1b5653 dataset revision and sequential execution. Model inference ran via MLX on a 16 GB Mac. Routing depends on task language and file conventions. Generalization to unseen layouts is unproven.
 
-The full kit check requires a configured model endpoint. It has not passed for the sponsored target. Cloud services can incur charges. Do not include keys or source task bundles in the repository.
+The full kit check requires a configured model endpoint. The earlier revision e0930b5 passed it for `google-cloud/gemini-4-hydrogen` using synthetic tasks only. The general worker changed after that check. Cloud services can incur charges. Do not include keys or source task bundles in the repository.
 
 ## Credit and licensing
 
