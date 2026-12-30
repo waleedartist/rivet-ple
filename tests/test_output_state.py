@@ -46,7 +46,12 @@ class Outputs(unittest.IsolatedAsyncioTestCase):
         failed, report = await run.audit_files()
         self.assertTrue(failed)
         self.assertIn("syntax error", report)
+        run.session.read_file = AsyncMock(side_effect=lambda p: (self.root / p).read_bytes())
         self.path.write_text("raise RuntimeError()")
+        failed, report = await run.audit_files()
+        self.assertEqual(failed, ["output/calc.py"])
+        self.assertIn("crashes when run", report)
+        self.path.write_text("print(42)")
         self.assertEqual((await run.audit_files())[0], [])
 
     async def test_scan_limits(self):

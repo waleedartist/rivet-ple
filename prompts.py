@@ -32,7 +32,8 @@ actual geometry, connectivity, clearances and clashes after export. For spreadsh
 check formulas, units, error cells and recalculation. For memos tie each recommendation
 to evidence and state what could change it. Don't claim professional approval.
 Create the requested files early, then refine them. Run the relevant project commands,
-reopen outputs and independently recalculate critical values. Before finishing call
+reopen outputs and independently recalculate critical values. Run every delivered script
+from start to finish and replace outlines or placeholders with working code. Before finishing call
 check_files with the current complete list of output files (not directories or scratch
 files) if applicable. Resolve errors, then repeat the check. For application-only work
 read back the changes. End with the requested response or a compact summary of paths,

@@ -8,6 +8,7 @@ from time import monotonic
 
 import openai
 
+import completeness
 import prompts
 import taskbridge
 from tools import Toolbox, clip, script
@@ -87,6 +88,7 @@ class Run:
         self.max_repairs = max(0, int(os.getenv("MAX_REPAIRS", "2")))
         self.tokens = int(os.getenv("MAX_OUTPUT_TOKENS", "24000"))
         self.baseline = {}
+        self.script_runs = {}
         self.total = session.time_left()
         if self.total is None:
             self.total = 21600
@@ -359,9 +361,42 @@ class Run:
                         + ". Confirm which paths are required. Write the requested files with "
                         "write_file or bash. A response in chat does not create files. "
                         "Leave reference files alone.")
-            return failed, clip(raw, 5000)
+            broken, notes = await self.audit_scripts([p for p in paths if p not in failed])
+            return list(dict.fromkeys(failed + broken)), clip(notes + raw, 5000)
         except (ValueError, TypeError, KeyError, RuntimeError, taskbridge.TaskError):
             return [], "Automated file check unavailable. Inspect manually."
+
+    async def audit_scripts(self, paths):
+        """Run delivered scripts on a copy and look for outlines. Unknown is never a failure."""
+        broken, notes = [], []
+        for path in [p for p in paths if p.lower().endswith(".py")][:4]:
+            try:
+                data = await self.session.read_file(path)
+                source = data.decode("utf-8-sig")
+            except (taskbridge.TaskError, UnicodeDecodeError, TimeoutError):
+                continue
+            gaps = completeness.script_gaps(source)
+            if gaps:
+                broken.append(path)
+                notes.append(f"{path} looks unfinished: " + "; ".join(gaps))
+            row = self.script_runs.get((path, data))
+            seconds = int(min(300, (self.end - monotonic()) * 0.15))
+            if row is None and seconds >= 5:
+                row = {"status": "unchecked", "detail": "Script check unavailable"}
+                try:
+                    result = await self.session.exec(
+                        script("run_script", seconds, path), timeout_sec=seconds + 45)
+                    if not result["exit_code"] and not result.get("timed_out"):
+                        row = json.loads(result["output"])[0]
+                        self.script_runs[path, data] = row
+                except (KeyError, ValueError, TypeError, IndexError, taskbridge.TaskError, TimeoutError):
+                    pass
+            if row and row["status"] == "failed":
+                broken.append(path)
+                notes.append(f"{path} crashes when run. Fix it and run it again. {row['detail']}")
+            elif row and row["status"] != "ok":
+                notes.append(f"{path} was not run to completion. {row['detail']}")
+        return broken, "".join(n + "\n" for n in notes)
 
     async def workflow(self):
         if self.total > 30:
@@ -422,6 +457,11 @@ class Run:
             if self.end - monotonic() < 15 or self.calls >= self.max_calls:
                 break
             failed, report = await self.audit_files()
+            promised = completeness.message_gaps(summary)
+            if promised:
+                failed = failed + ["final response"]
+                report += ("\nThe response describes work as still to come: " + "; ".join(promised)
+                           + ". Do that work now, or state plainly why it cannot be done.")
             remaining = self.max_calls - self.calls
             if step == self.max_repairs:
                 fraction = 1
