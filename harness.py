@@ -26,7 +26,8 @@ def trim(messages, force=False):
         len(str(m.get("content", ""))) for m in messages if isinstance(m.get("content"), str)
     )
     changed = False
-    keep_images = 0 if force else 2
+    # Sheets are often opened one per turn. Dropping them too early causes endless re-reading.
+    keep_images = 0 if force else 8
     for m in reversed(messages[2:]):
         if m["role"] == "user" and isinstance(m["content"], list):
             if keep_images:
@@ -170,6 +171,7 @@ class Run:
         fragments = ""
         empty = 0
         last_batch, repeats = None, 0
+        views = {}
         while self.calls < stop_at and monotonic() < deadline:
             wrap = (
                 repeats >= 2 or monotonic() >= deadline - reserve or self.calls == stop_at - 1
@@ -303,7 +305,14 @@ class Run:
                         "Duplicate call suppressed. Use the previous result. Try a different "
                         "verification method or finish now."
                     )
+                elif views.get(key := json.dumps(call["function"], sort_keys=True), 0) >= 3:
+                    content = (
+                        "This view was already opened three times. Do not open it again. Use what "
+                        "you recorded, choose a different crop, or write the deliverable now."
+                    )
                 else:
+                    if call["function"]["name"] == "view_page":
+                        views[key] = views.get(key, 0) + 1
                     content = await self.tools.call(call["function"], worker)
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": content})
             if deadline - monotonic() < 90 or stop_at - self.calls <= 3:
